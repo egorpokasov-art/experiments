@@ -1,0 +1,27 @@
+:root {
+  --font-family-base: "Space Grotesk", sans-serif;
+
+  --color-black: #000000;
+  --color-black-alt: #191a23;
+  --color-wight: #ffffff;
+  --color-light-gray: #f3f3f3;
+  --color-dark-gray: #898989;
+  --color-accent: #b9ff66;
+
+  --border: 1px solid var(--color-black);
+
+  --border-radius-s: 7px;
+  --border-radius-m: 14px;
+  --border-radius-xl: 45px;
+
+  --button-height: 68px;
+  --input-height: 60px;
+
+  --shadow: 0 5px 0 0 var(--color-black-alt);
+
+  --container-width: 1300px;
+  --container-pdding-x: 20px;
+
+  --section-padding-y: 70px;
+  --section-column-gap: 80px;
+}

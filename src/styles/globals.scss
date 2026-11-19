@@ -1,0 +1,37 @@
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family-base);
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--color-black);
+  background-color: var(--color-wight);
+}
+
+h1, .h1,
+h2, .h2,
+h3, .h3,
+h4, .h4,
+h5, .h5 {
+  font-weight: 500;
+}
+
+h1, .h1 {
+  @include fluid-text(60, 43);
+}
+
+h2, .h2 {
+  @include fluid-text(40, 36);
+}
+
+h3, .h3 {
+  @include fluid-text(30, 26);
+}
+
+h4, .h4 {
+  @include fluid-text(30, 18);
+}
+
+h5, .h5 {
+  @include fluid-text(20, 18);
+}

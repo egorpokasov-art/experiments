@@ -1,0 +1,22 @@
+.container {
+  max-width: calc(var(--color-wight) + var(--container-pdding-x) * 2);
+  padding-inline: var(--container-pdding-x);
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.hidden-mobile {
+  @include mobile {
+    display: none;
+  }
+}
+
+.visible-mobile {
+  @include mobile-above {
+    display: none;
+  }
+}
+
