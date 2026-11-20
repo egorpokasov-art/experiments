@@ -1,0 +1,95 @@
+.header {
+  &__inner {
+    display: flex;
+    align-items: center;
+    column-gap: 40px;
+    padding-top: 30px;
+
+    @include desktop {
+      column-gap: 25px;
+    }
+
+    @include tablet {
+      padding-top: 15px;
+    }
+
+    &:has(.header__burger-button.is-active) {
+      .header__mobile-overlay {
+        translate: 0;
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .header__request-button,
+      .header__burger-button {
+        color: var(--color-wight);
+
+        &:focus-visible {
+          @include focus-visible(white);
+        }
+      }
+
+      .header__request-button {
+        color: var(--color-black);
+        background-color: var(--color-wight);
+      }
+    }
+  }
+
+  &__mobile-overlay {
+    --menuItemsColumnGap: 50px;
+
+    @include abs-inset;
+    @include flex-center;
+
+    flex-direction: column;
+    row-gap: var(--menuItemsColumnGap);
+    background-color: var(--color-black-alt);
+    padding: var(--container-pdding-x);
+    transition-duration: var(--tansition-duration);
+    transition-timing-function: ease-in-out;
+
+    @include tablet-above {
+      display: contents;
+    }
+
+    @include tablet {
+      visibility: hidden;
+      translate: -100vw;
+      opacity: 0;
+    }
+  }
+
+  &__menu {
+    @include tablet-above {
+      margin-left: auto;
+    }
+
+    @include tablet {
+      padding-block: calc(var(--outline-offset) + var(--outline-width));
+    }
+  }
+
+  &__mobile-overlay {
+    z-index: 100;
+  }
+
+  &__burger-button {
+    z-index: 200;
+    margin-left: auto;
+  }
+
+  &__request-button.button {
+    @include desktop {
+      padding: 20px 25px;
+    }
+
+    @include tablet-above {
+      color: var(--color-black);
+    }
+
+    @include tablet {
+      padding-inline: 35px;
+    }
+  }
+}

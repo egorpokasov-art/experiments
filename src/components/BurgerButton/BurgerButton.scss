@@ -1,0 +1,68 @@
+.burger-button {
+  --size: 44px;
+
+  @include square(var(--size));
+  @include reset-button;
+
+  color: var(--color-black);
+  position: relative;
+  border-radius: var(--border-radius-s);
+
+  &::before,
+  &::after,
+  &__line {
+    --lineWidth: 30px;
+    --offsetY: 29px;
+    --offsetX: 20px;
+
+    @include abs-x;
+
+    content: '';
+    position: absolute;
+    width: var(--lineWidth);
+    height: 2px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transition-duration: var(--tansition-duration);
+    pointer-events: none;
+  }
+
+  &::before {
+    bottom: var(--offsetY);
+  }
+
+  &::after {
+    width: calc(var(--lineWidth) / 2);
+    top: var(--offsetY);
+    right: var(--offsetX);
+    translate: 0 0;
+  }
+
+  &__line {
+    translate: -50% -50%;
+  }
+
+  &.is-active {
+    &::before,
+    &::after,
+    &__line {
+      @include abs-center;
+
+      translate: -50% 0;
+    }
+
+    &::before {
+      rotate: -45deg;
+    }
+
+    .burger-button__line {
+      rotate: 45deg;
+      translate: -50% 0;
+    }
+
+    &::after {
+      rotate: 45deg;
+      opacity: 0;
+    }
+  }
+}

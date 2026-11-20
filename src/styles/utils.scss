@@ -1,5 +1,5 @@
 .container {
-  max-width: calc(var(--color-wight) + var(--container-pdding-x) * 2);
+  max-width: calc(var(--container-width) + var(--container-pdding-x) * 2);
   padding-inline: var(--container-pdding-x);
   margin-inline: auto;
 }
@@ -20,3 +20,8 @@
   }
 }
 
+.visible-tablet {
+  @include tablet-above {
+    display: none;
+  }
+}

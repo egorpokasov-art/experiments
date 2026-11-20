@@ -2,10 +2,12 @@ import './Content.scss'
 
 export default (props) => {
   const {
-
+    children,
   } = props
 
   return (
-    <main className="content">CONTENT</main>
+    <main className="content">
+      {children}
+    </main>
   )
 }

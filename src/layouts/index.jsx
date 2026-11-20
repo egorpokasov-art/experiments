@@ -1,26 +1,35 @@
-import "@/styles"
-import Header from "@/components/Header"
-import Content from "@/components/Content";
-import Footer from "@/components/Footer"
-
-import pjt from "../../project.json"
+import '@/styles'
+import Header from "@/layouts/Header";
+import Content from "@/layouts/Content";
+import Footer from "@/layouts/Footer";
+import { metadata } from "@/pages";
 
 export default function (props) {
-  const { siteName, navItems } = pjt
-  const title = props.title ? `${props.title} - ${siteName}` : siteName
+  const {
+    children
+  } = props
+
+  const { title } = metadata
 
   return (
     <html lang="en">
       <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width" />
-        <title>{title}</title>
-        <script src="/src/scripts/main.js" type="module" />
-        <link rel="icon" href="/favicon.png" />
+        <meta charSet="UTF-8"/>
+        <meta
+          name="viewport"
+          content="width=device-width"
+        />
+        <meta
+          content="ie=edge"
+        />
+        <title>{`Positivus | ${title}`}</title>
+        <script src="src/scripts/main.js" type="module"></script>
       </head>
       <body>
         <Header/>
-        <Content/>
+        <Content>
+          {children}
+        </Content>
         <Footer/>
       </body>
     </html>

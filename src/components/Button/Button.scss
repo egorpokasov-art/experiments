@@ -1,0 +1,43 @@
+.button {
+  @include reset-button;
+  @include flex-center(true);
+
+  font-size: 20px;
+  color: var(--color-wight);
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-m);
+  background-color: var(--color-black-alt);
+  padding: 20px 35px;
+  transition-duration: var(--tansition-duration);
+
+  @include hover {
+    color: var(--color-black);
+    border-color: currentColor;
+    background-color: transparent;
+  }
+
+  &--transparent {
+    color: var(--color-black);
+    border-color: currentColor;
+    background-color: transparent;
+
+    @include hover {
+      color: var(--color-wight);
+      border-color: transparent;
+      background-color: var(--color-black-alt);
+    }
+  }
+
+  &--accent {
+    color: var(--color-black);
+    border-color: transparent;
+    background-color: var(--color-accent);
+
+    @include hover {
+      color: var(--color-accent);
+      border-color: currentColor;
+      background-color: transparent;
+    }
+  }
+}
