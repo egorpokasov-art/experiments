@@ -1,0 +1,110 @@
+.process {
+  &__list {
+    counter-reset: custom-counter;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(30, 20);
+  }
+
+  &__item {
+    counter-increment: custom-counter;
+  }
+
+  &__accordion {
+    --contentVisibility: hidden;
+    --bodyHeight: 0fr;
+    --bodyOffsetY: 0;
+    --borderColor: transparent;
+    --indicatorLineRotation: 90deg;
+
+    width: 100%;
+    border: var(--border);
+    border-radius: var(--border-radius-l);
+    background-color: var(--color-light-gray);
+    box-shadow: var(--shadow);
+    padding: fluid(40, 25) fluid(60, 23);
+
+    &:has(&-details[open]) {
+      --contentVisibility: visible;
+      --bodyHeight: 1fr;
+      --bodyOffsetY: 30px;
+      --borderColor: var(--color-black);
+      --indicatorLineRotation: 0deg;
+
+      background-color: var(--color-accent);
+    }
+
+    &-details {
+      cursor: pointer;
+    }
+
+    &-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      column-gap: 20px;
+    }
+
+    &-indicator {
+      --size: #{fluid(58, 40)};
+
+      @include square(var(--size));
+
+      flex-shrink: 0;
+      position: relative;
+      border: var(--border);
+      border-radius: 50%;
+      background-color: var(--color-light-gray);
+
+      &::before,
+      &::after {
+        @include abs-center;
+
+        content: '';
+        width: 37%;
+        height: 8%;
+        border-radius: 2px;
+        background-color: var(--color-black);
+        transition-duration: var(--transition-duration);
+        transition-timing-function: ease;
+      }
+
+      &::after {
+        rotate: var(--indicatorLineRotation);
+      }
+    }
+
+    &-title {
+      position: relative;
+      display: flex;
+      align-items: center;
+      column-gap: 22px;
+
+      @include mobile-s {
+        text-wrap: balance;
+      }
+
+      &::before {
+        @include fluid-text(60, 30);
+
+        content: counter(custom-counter, decimal-leading-zero);
+      }
+    }
+
+    &-body {
+      display: grid;
+      grid-template-rows: var(--bodyHeight);
+      padding-top: var(--bodyOffsetY);
+      margin-top: var(--bodyOffsetY);
+      border-top: 1px solid var(--borderColor);
+      transition-duration: var(--transition-duration);
+      transition-timing-function: ease;
+    }
+
+    &-content {
+      overflow: var(--contentVisibility);
+      visibility: var(--contentVisibility);
+    }
+  }
+}

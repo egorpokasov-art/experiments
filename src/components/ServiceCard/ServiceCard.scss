@@ -8,7 +8,7 @@
     'title image'
     'link image'
   ;
-  gap: 15px 15px;
+  gap: 15px;
   border: var(--border);
   border-radius: var(--border-radius-xl);
   background-color: var(--color-light-gray);
@@ -17,17 +17,23 @@
 
   @include tablet {
     grid-template-areas:
-    'title image'
-    'link image'
+      'title image'
+      'link image'
     ;
   }
 
   @include mobile {
     grid-template-areas:
-    'title title'
-    'link image'
-  ;
+      'title title'
+      'link image'
+    ;
+    grid-template-rows: repeat(2, min-content);
+    align-items: end;
     padding: 40px;
+  }
+
+  @include mobile-s {
+    min-height: 0;
   }
 
   &--accent {
@@ -47,6 +53,7 @@
   &__title {
     grid-area: title;
     display: flex;
+    align-items: start;
     flex-direction: column;
   }
 
@@ -56,12 +63,14 @@
   }
 
   &__image {
-    max-height: fluid(192, 142);
+    width: fluid(192, 130);
     align-self: center;
     grid-area: image;
 
     @include mobile {
-      min-height: 130px;
+      align-self: end;
+      height: 110px;
+      width: auto;
     }
   }
 }

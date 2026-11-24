@@ -2,6 +2,7 @@ import Hero from "@/sections/Hero";
 import Section from "@/layouts/Section";
 import Services from "@/sections/Services";
 import Studies from "@/sections/Studies";
+import Process from "@/sections/Process";
 
 export const metadata = {
   title: 'Home',
@@ -29,6 +30,13 @@ export default () => {
         "
       >
         <Studies />
+      </Section>
+      <Section
+        title="Our Working Process"
+        description="Step-by-Step Guide to Your Business Goals"
+        mods={['max-width-s']}
+      >
+        <Process />
       </Section>
     </>
   )

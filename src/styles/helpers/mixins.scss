@@ -86,7 +86,7 @@
     height: 1px;
     width: 0;
     background-color: currentColor;
-    transition-duration: var(--tansition-duration);
+    transition-duration: var(--transition-duration);
   }
 
   @include hover {

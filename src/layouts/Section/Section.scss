@@ -19,7 +19,16 @@
     }
   }
 
+  &__title {
+    display: flex;
+    align-items: start;
+  }
+
   &__description {
     max-width: 580px;
+
+    &--max-width-s {
+      max-width: 292px;
+    }
   }
 }

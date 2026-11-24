@@ -1,18 +1,27 @@
 import './Section.scss'
+import getModifiers from "@/scripts/utils/getModifiers.js";
 
 export default (props) => {
   const {
     title,
     description,
     children,
+    mods = []
   } = props
+
+  const classes = {
+    sectionDescription: 'section__description',
+  }
 
   return (
     <section className="section container">
       <header className="section__header">
         <div className="section__header-inner">
           <h2 className="section__title puddle-bg">{title}</h2>
-          <div className="section__description">
+          <div className={`
+            ${classes.sectionDescription} 
+            ${getModifiers(classes.sectionDescription, mods)}
+          `}>
             <p>
               {description}
             </p>

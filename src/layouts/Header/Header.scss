@@ -63,11 +63,12 @@
     @include abs-inset;
     @include flex-center;
 
+    position: fixed;
     flex-direction: column;
     row-gap: var(--menuItemsColumnGap);
     background-color: var(--color-black-alt);
     padding: var(--container-pdding-x);
-    transition-duration: var(--tansition-duration);
+    transition-duration: var(--transition-duration);
     transition-timing-function: ease-in-out;
 
     @include tablet-above {
