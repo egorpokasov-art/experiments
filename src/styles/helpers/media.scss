@@ -3,6 +3,7 @@ $desktop: 1279.98px;
 $tablet: 1023.98px;
 $mobile: 767.98px;
 $mobile-s: 479.98px;
+$mobile-xs: 399.98px;
 
 @mixin laptop-above {
   @media (width > $laptop) {
@@ -34,6 +35,12 @@ $mobile-s: 479.98px;
   }
 }
 
+@mixin mobile-xs-above {
+  @media (width > $mobile-xs) {
+    @content;
+  }
+}
+
 @mixin laptop {
   @media (width < $laptop) {
     @content;
@@ -60,6 +67,12 @@ $mobile-s: 479.98px;
 
 @mixin mobile-s {
   @media (width <= $mobile-s) {
+    @content;
+  }
+}
+
+@mixin mobile-xs {
+  @media (width <= $mobile-xs) {
     @content;
   }
 }

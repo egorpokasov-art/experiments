@@ -1,0 +1,31 @@
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 30px;
+  border-radius: var(--border-radius-xl);
+  background-color: var(--color-light-gray);
+
+  @include tablet {
+    max-width: 700px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    row-gap: fluid(26, 20);
+    padding: fluid(60, 40);
+  }
+
+  &__description {
+    max-width: 500px;
+  }
+
+  &__image {
+    --imageOffsetY: 24px;
+
+    margin-block: calc(var(--imageOffsetY) * -1);
+    margin-right: fluid-to-tablet(135, 60);
+  }
+}

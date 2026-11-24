@@ -1,0 +1,25 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(80, 40);
+  padding-block: var(--section-padding-y);
+
+  &__header {
+    &-inner {
+      display: flex;
+      align-items: start;
+      column-gap: 40px;
+
+      @include tablet {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        row-gap: 30px;
+      }
+    }
+  }
+
+  &__description {
+    max-width: 580px;
+  }
+}

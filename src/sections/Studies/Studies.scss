@@ -1,0 +1,74 @@
+@mixin background {
+  border-radius: var(--border-radius-xl);
+  background-color: var(--color-black-alt);
+  padding: 60px;
+}
+
+.studies {
+  &__list {
+    --columnGap: #{fluid-to-tablet(128, 60)};
+
+    @include background;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: var(--columnGap);
+
+    @include tablet {
+      --columnGap: 20px;
+
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+      border-radius: 0;
+      background-color: transparent;
+      padding: 0;
+    }
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+
+    &:not(:last-child) {
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: calc(100% + var(--columnGap) / 2);
+        width: 1px;
+        height: 100%;
+        background-color: var(--color-white);
+      }
+    }
+
+    @include tablet {
+      @include background;
+
+      scroll-snap-align: center;
+      min-width: 350px;
+      padding: 40px;
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+
+  &__description {
+    color: var(--color-white);
+  }
+
+  &__link {
+    @include link-hover-underline;
+
+    align-self: start;
+    margin-top: auto;
+
+    &:focus-visible {
+      @include focus-visible(white);
+    }
+  }
+}

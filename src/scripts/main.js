@@ -1,3 +1,3 @@
-import Header from "@/scripts/Header.js";
+import MobileMenu from "@/scripts/MobileMenu.js";
 
-new Header()
+new MobileMenu()

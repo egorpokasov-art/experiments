@@ -1,9 +1,35 @@
+import Hero from "@/sections/Hero";
+import Section from "@/layouts/Section";
+import Services from "@/sections/Services";
+import Studies from "@/sections/Studies";
+
 export const metadata = {
   title: 'Home',
 }
 
 export default () => {
   return (
-    <></>
+    <>
+      <Hero />
+      <Section
+        title="Services"
+        description="
+          At our digital marketing agency,
+          we offer a range of services to help businesses
+          grow and succeed online. These services include:
+        "
+      >
+        <Services />
+      </Section>
+      <Section
+        title="Case Studies"
+        description="
+          Explore Real-Life Examples of Our Proven Digital Marketing Success
+          through Our Case Studies
+        "
+      >
+        <Studies />
+      </Section>
+    </>
   )
 }

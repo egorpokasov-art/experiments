@@ -1,0 +1,32 @@
+.link {
+  display: flex;
+  align-items: center;
+  column-gap: 15px;
+  color: var(--color-black);
+  font-size: 20px;
+  text-decoration: none;
+
+  &--white {
+    color: var(--color-white);
+
+    @include hover {
+      color: var(--color-accent);
+    }
+  }
+
+  &--accent {
+    color: var(--color-accent);
+
+    .link__label:hover {
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  &__label {
+    @include link-hover-underline;
+
+    color: currentColor;
+  }
+}

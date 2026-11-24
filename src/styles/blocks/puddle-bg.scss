@@ -1,0 +1,11 @@
+.puddle-bg {
+  width: max-content;
+  padding-inline: 7px;
+  border-radius: var(--border-radius-s);
+  background-color: var(--color-accent);
+
+  &--white {
+    color: var(--color-black);
+    background-color: var(--color-white);
+  }
+}

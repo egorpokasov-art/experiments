@@ -1,12 +1,16 @@
 @use "constants" as *;
 @use "sass:math";
 
-@function fluid($max: 100, $min: 10, $isEndOfLaptop: false) {
+@function fluid($max: 100, $min: 10, $deviceWidth: mobile) {
   $maxViewportWidth: $container-desktop-width;
   $minViewportWidth: 390;
 
-  @if($isEndOfLaptop) {
+  @if($deviceWidth == laptop) {
     $minViewportWidth: $container-laptop-width;
+  }
+
+  @if($deviceWidth == tablet) {
+    $minViewportWidth: $container-tablet-width;
   }
 
   $maxSize: math.div($max, 16);
@@ -25,5 +29,9 @@
 }
 
 @function fluid-to-laptop($max: 100, $min: 10) {
-  @return fluid($max, $min, true)
+  @return fluid($max, $min, laptop)
+}
+
+@function fluid-to-tablet($max: 100, $min: 10) {
+  @return fluid($max, $min, tablet)
 }

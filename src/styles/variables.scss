@@ -3,7 +3,8 @@
 
   --color-black: #000000;
   --color-black-alt: #191a23;
-  --color-wight: #ffffff;
+  --color-white: #ffffff;
+  --color-gray: #d1d1d1;
   --color-light-gray: #f3f3f3;
   --color-dark-gray: #898989;
   --color-accent: #b9ff66;
@@ -14,7 +15,7 @@
   --border-radius-m: 14px;
   --border-radius-xl: 45px;
 
-  --outline-width: 2px;
+  --outline-width: 3px;
   --outline-offset: 7px;
 
   --button-height: 68px;
@@ -30,4 +31,12 @@
 
   --tansition-duration: 0.2s;
   --tansition-duration-longer: 0.4s;
+
+  @include tablet {
+    --section-padding-y: 50px;
+  }
+
+  @include  mobile {
+    --section-padding-y: 30px;
+  }
 }

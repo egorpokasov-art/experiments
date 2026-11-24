@@ -1,4 +1,5 @@
 import './Button.scss'
+import getModifiers from "/src/scripts/utils/getModifiers.js";
 
 export default (props) => {
   const {
@@ -10,19 +11,16 @@ export default (props) => {
     target
   } = props
 
+  const blockClassName = 'button'
   const isLink = href !== undefined
   const Component = isLink ? 'a' : 'button'
   const linkProps = { href, target }
   const buttonProps = { type }
   const specificProps = isLink ? {...linkProps} : {...buttonProps}
 
-  const getModifiers = (modifiers = []) => {
-    return modifiers.map(mode => `button--${mode}`).join(' ')
-  }
-
   return (
     <Component
-      className={`button ${className} ${getModifiers(mods)}`}
+      className={`${blockClassName} ${className} ${getModifiers(blockClassName, mods)}`}
       {...specificProps}
     >
       {label}

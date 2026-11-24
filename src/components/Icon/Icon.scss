@@ -1,0 +1,28 @@
+.icon {
+  --iconSize: 40px;
+  --svgSize: 20px;
+
+  @include square(var(--iconSize));
+  @include flex-center;
+
+  color: var(--color-accent);
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background-color: var(--color-black);
+  transition-duration: var(--tansition-duration);
+
+  &--white {
+    color: var(--color-black);
+    background-color: var(--color-white);
+  }
+
+  &--transparent {
+    background-color: transparent;
+  }
+
+  &__svg {
+    @include square(var(--svgSize));
+
+    fill: currentColor;
+  }
+}

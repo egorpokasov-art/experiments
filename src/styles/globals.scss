@@ -1,6 +1,7 @@
 html {
   &.is-lock {
     overflow: hidden;
+    overscroll-behavior: none;
   }
 }
 
@@ -12,7 +13,7 @@ body {
   font-size: 18px;
   line-height: 1.4;
   color: var(--color-black);
-  background-color: var(--color-wight);
+  background-color: var(--color-white);
   -webkit-tap-highlight-color: transparent !important;
 }
 
@@ -26,6 +27,8 @@ h5, .h5 {
 
 h1, .h1 {
   @include fluid-text(60, 43);
+
+  line-height: 1.3;
 }
 
 h2, .h2 {
@@ -42,6 +45,22 @@ h4, .h4 {
 
 h5, .h5 {
   @include fluid-text(20, 18);
+}
+
+a,
+button {
+  user-select: none;
+}
+
+a,
+button,
+input,
+textarea,
+select,
+summary,
+details,
+svg * {
+  transition-duration: var(--tansition-duration);
 }
 
 button,

@@ -1,0 +1,67 @@
+.service-card {
+  max-width: 700px;
+  min-height: 322px;
+  display: grid;
+  align-items: start;
+  justify-content: space-between;
+  grid-template-areas:
+    'title image'
+    'link image'
+  ;
+  gap: 15px 15px;
+  border: var(--border);
+  border-radius: var(--border-radius-xl);
+  background-color: var(--color-light-gray);
+  box-shadow: var(--shadow);
+  padding: 50px;
+
+  @include tablet {
+    grid-template-areas:
+    'title image'
+    'link image'
+    ;
+  }
+
+  @include mobile {
+    grid-template-areas:
+    'title title'
+    'link image'
+  ;
+    padding: 40px;
+  }
+
+  &--accent {
+    background-color: var(--color-accent);
+  }
+
+  &--black {
+    background-color: var(--color-black);
+
+    .service-card__link {
+      &:focus-visible {
+        @include focus-visible(white);
+      }
+    }
+  }
+
+  &__title {
+    grid-area: title;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__link {
+    align-self: end;
+    grid-area: link;
+  }
+
+  &__image {
+    max-height: fluid(192, 142);
+    align-self: center;
+    grid-area: image;
+
+    @include mobile {
+      min-height: 130px;
+    }
+  }
+}

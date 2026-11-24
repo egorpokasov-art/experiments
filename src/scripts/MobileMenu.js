@@ -1,6 +1,6 @@
 const rootSelector = '[data-js-header]'
 
-class Header {
+class MobileMenu {
   selectors = {
     root: rootSelector,
     button: '[data-js-header-burger-button]',
@@ -35,4 +35,4 @@ class Header {
   }
 }
 
-export default Header
+export default MobileMenu

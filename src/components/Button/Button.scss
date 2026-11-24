@@ -1,9 +1,9 @@
 .button {
   @include reset-button;
   @include flex-center(true);
+  @include fluid-text(20, 18);
 
-  font-size: 20px;
-  color: var(--color-wight);
+  color: var(--color-white);
   text-decoration: none;
   border: 1px solid transparent;
   border-radius: var(--border-radius-m);
@@ -23,7 +23,7 @@
     background-color: transparent;
 
     @include hover {
-      color: var(--color-wight);
+      color: var(--color-white);
       border-color: transparent;
       background-color: var(--color-black-alt);
     }
