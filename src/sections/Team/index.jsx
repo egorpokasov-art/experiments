@@ -1,5 +1,6 @@
 import './Team.scss'
 import TeamCard from "@/components/TeamCard";
+import Button from "@/components/Button";
 
 export default () => {
   const listItems = [
@@ -48,12 +49,15 @@ export default () => {
   ]
 
   return (
-    <ul className="team grid grid--3-cols">
-      {listItems.map((item) => (
-        <li className="team__item" key={item.id}>
-          <TeamCard {...item}/>
-        </li>
-      ))}
-    </ul>
+    <div className="team">
+      <ul className="team__list grid grid--3-cols">
+        {listItems.map((item) => (
+          <li className="team__item" key={item.id}>
+            <TeamCard {...item}/>
+          </li>
+        ))}
+      </ul>
+      <Button className="team__button" label="See all team"/>
+    </div>
   )
 }

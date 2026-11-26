@@ -1,5 +1,4 @@
 .service-card {
-  max-width: 700px;
   min-height: 322px;
   display: grid;
   align-items: start;
@@ -63,14 +62,22 @@
   }
 
   &__image {
-    width: fluid(192, 130);
+    width: fluid-to-tablet(192, 130);
     align-self: center;
     grid-area: image;
 
-    @include mobile {
+    @include tablet {
+      width: 100%;
+    }
+
+    @include mobile-s {
       align-self: end;
-      height: 110px;
+      height: 120px;
       width: auto;
+    }
+
+    @include mobile-xs {
+      height: 110px;
     }
   }
 }

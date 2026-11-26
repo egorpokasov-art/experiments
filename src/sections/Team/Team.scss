@@ -1,6 +1,19 @@
 .team {
+  display: flex;
+  flex-direction: column;
+  row-gap: 40px;
+
   &__item {
     display: flex;
     height: 100%;
+  }
+
+  &__button {
+    min-width: 270px;
+    align-self: end;
+
+    @include mobile-s {
+      align-self: stretch;
+    }
   }
 }
