@@ -90,7 +90,7 @@
   }
 
   @include hover {
-    &::before{
+    &::before {
       width: 100%;
     }
   }
@@ -111,4 +111,11 @@
   outline: var(--outline-width) dashed var(--outlineColor) !important;
   outline-offset: var(--outlineOffset) !important;
   transition-duration: 0s !important;
+}
+
+@mixin card {
+  border: var(--border);
+  border-radius: var(--border-radius-xl);
+  background-color: var(--color-light-gray);
+  box-shadow: var(--shadow);
 }

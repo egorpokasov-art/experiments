@@ -11,6 +11,10 @@
   padding: 20px 35px;
   transition-duration: var(--transition-duration);
 
+  @include mobile-xs {
+    padding-inline: 30px;
+  }
+
   @include hover {
     color: var(--color-black);
     border-color: currentColor;

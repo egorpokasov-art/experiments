@@ -1,0 +1,55 @@
+.team-card {
+  --rowGap: #{fluid(28, 20)};
+
+  @include card;
+
+  min-height: 294px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(28, 20);
+  padding: 40px 35px;
+
+  @include mobile-xs {
+    padding: 30px;
+  }
+
+  &__header {
+    position: relative;
+    display: grid;
+    grid-template-columns: max-content auto;
+    grid-template-areas:
+      'image icon icon'
+      'image info info';
+    align-items: end;
+    gap: 20px;
+    border-bottom: var(--border);
+    padding-bottom: var(--rowGap);
+
+    @include mobile-xs {
+      row-gap: 15px;
+    }
+  }
+
+  &__image {
+    grid-area: image;
+
+    @include mobile-xs {
+      width: 94px;
+    }
+  }
+
+  &__person-info {
+    grid-area: info;
+  }
+
+  &__name {
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  &__icon {
+    justify-self: end;
+    grid-area: icon;
+  }
+}

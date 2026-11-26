@@ -3,14 +3,13 @@
   position: sticky;
   top: 0;
   left: 0;
-  padding-top: 25px;
-  padding-bottom: 10px;
+  padding-block: 20px;
   background-color: var(--color-white);
   animation: scrolling-header;
   animation-timeline: scroll();
 
   @include tablet {
-    padding-top: 15px;
+    padding-block: 15px;
   }
 
   @keyframes scrolling-header {

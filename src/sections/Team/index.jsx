@@ -1,0 +1,59 @@
+import './Team.scss'
+import TeamCard from "@/components/TeamCard";
+
+export default () => {
+  const listItems = [
+    {
+      id: 1,
+      name: 'John Smith',
+      post: 'CEO and Founder',
+      description: '10+ years of experience in digital marketing. Expertise in SEO, PPC, and content strategy',
+      image: 1,
+    },
+    {
+      id: 2,
+      name: 'Jane Doe',
+      post: 'Director of Operations',
+      description: '7+ years of experience in project management and team leadership. Strong organizational and communication skills',
+      image: 2,
+    },
+    {
+      id: 3,
+      name: 'Michael Brown',
+      post: 'Senior SEO Specialist',
+      description: '5+ years of experience in SEO and content creation. Proficient in keyword research and on-page optimization',
+      image: 3,
+    },
+    {
+      id: 4,
+      name: 'Emily Johnson',
+      post: 'PPC Manager',
+      description: '3+ years of experience in paid search advertising. Skilled in campaign management and performance analysis',
+      image: 4,
+    },
+    {
+      id: 5,
+      name: 'Brian Williams',
+      post: 'Social Media Specialist',
+      description: '4+ years of experience in social media marketing. Proficient in creating and scheduling content, analyzing metrics, and building engagement',
+      image: 5,
+    },
+    {
+      id: 6,
+      name: 'Sarah Kim',
+      post: 'Content Creator',
+      description: '2+ years of experience in writing and editing skilled in creating compelling, SEO-optimized content for various industries',
+      image: 6,
+    },
+  ]
+
+  return (
+    <ul className="team grid grid--3-cols">
+      {listItems.map((item) => (
+        <li className="team__item" key={item.id}>
+          <TeamCard {...item}/>
+        </li>
+      ))}
+    </ul>
+  )
+}

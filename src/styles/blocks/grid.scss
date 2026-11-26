@@ -16,4 +16,16 @@
   @include mobile-s {
     --rowGap: 30px;
   }
+
+  &--3-cols {
+    --columns: 3;
+
+    @include desktop {
+      --columns: 2;
+    }
+
+    @include mobile {
+      --columns: 1;
+    }
+  }
 }

@@ -20,6 +20,11 @@
     background-color: transparent;
   }
 
+  &--circle-s {
+    --iconSize:34px;
+    --svgSize: 94%;
+  }
+
   &__svg {
     @include square(var(--svgSize));
 

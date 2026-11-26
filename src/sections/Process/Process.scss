@@ -18,12 +18,18 @@
     --borderColor: transparent;
     --indicatorLineRotation: 90deg;
 
+    position: relative;
     width: 100%;
     border: var(--border);
     border-radius: var(--border-radius-l);
     background-color: var(--color-light-gray);
     box-shadow: var(--shadow);
-    padding: fluid(40, 25) fluid(60, 23);
+    padding: fluid(35, 25) fluid(50, 23);
+    transition-duration: var(--transition-duration);
+
+    @include hover {
+      background-color: var(--color-accent);
+    }
 
     &:has(&-details[open]) {
       --contentVisibility: visible;
@@ -44,6 +50,12 @@
       justify-content: space-between;
       align-items: center;
       column-gap: 20px;
+
+      &::before {
+        @include abs-inset;
+
+        content: '';
+      }
     }
 
     &-indicator {
@@ -99,7 +111,6 @@
       margin-top: var(--bodyOffsetY);
       border-top: 1px solid var(--borderColor);
       transition-duration: var(--transition-duration);
-      transition-timing-function: ease;
     }
 
     &-content {

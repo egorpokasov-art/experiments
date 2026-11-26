@@ -3,6 +3,7 @@ import Section from "@/layouts/Section";
 import Services from "@/sections/Services";
 import Studies from "@/sections/Studies";
 import Process from "@/sections/Process";
+import Team from "@/sections/Team";
 
 export const metadata = {
   title: 'Home',
@@ -37,6 +38,15 @@ export default () => {
         mods={['max-width-s']}
       >
         <Process />
+      </Section>
+      <Section
+        title="Team"
+        description="
+          Meet the skilled and experienced team behind our successful
+          digital marketing strategies
+        "
+      >
+        <Team />
       </Section>
     </>
   )
