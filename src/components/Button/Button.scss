@@ -11,6 +11,10 @@
   padding: 20px 35px;
   transition-duration: var(--transition-duration);
 
+//  &:active {
+//    background-color: var(--color-black) !important;
+//  }
+
   @include mobile-xs {
     padding-inline: 30px;
   }

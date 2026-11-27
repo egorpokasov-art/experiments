@@ -8,7 +8,8 @@ export default (props) => {
     type = 'button',
     label,
     href,
-    target
+    target,
+    ...rest
   } = props
 
   const blockClassName = 'button'
@@ -22,6 +23,7 @@ export default (props) => {
     <Component
       className={`${blockClassName} ${className} ${getModifiers(blockClassName, mods)}`}
       {...specificProps}
+      {...rest}
     >
       {label}
     </Component>

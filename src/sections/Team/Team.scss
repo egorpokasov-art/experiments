@@ -1,7 +1,33 @@
 .team {
+  --rowGap: 40px;
+
   display: flex;
   flex-direction: column;
-  row-gap: 40px;
+  row-gap: var(--rowGap);
+
+  &__wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition-duration: var(--transition-duration-longer);
+
+    &.is-expanded {
+      visibility: visible;
+      grid-template-rows: 1fr;
+
+      .team__list {
+        padding-bottom: 6px;
+      }
+    }
+
+    &:not(.is-expanded) {
+      visibility: hidden;
+      margin-top: calc(var(--rowGap) * -1);
+    }
+
+    .team__list {
+      overflow: hidden;
+    }
+  }
 
   &__item {
     display: flex;

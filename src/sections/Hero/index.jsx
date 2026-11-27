@@ -56,8 +56,8 @@ export default () => {
         <h2 className="visually-hidden">Our partners</h2>
 
         <ul className="hero__partners-list container">
-          {listItems.map(({ image, description }) => (
-            <li className="hero__partners-item">
+          {listItems.map(({ image, description }, index) => (
+            <li className="hero__partners-item" key={index}>
               <img
                 className="hero__partners-image"
                 src={`/src/assets/images/hero/partners/${image}.svg`}

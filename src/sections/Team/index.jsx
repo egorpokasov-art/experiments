@@ -46,18 +46,56 @@ export default () => {
       description: '2+ years of experience in writing and editing skilled in creating compelling, SEO-optimized content for various industries',
       image: 6,
     },
+    {
+      id: 7,
+      name: 'Andrew Vance',
+      post: 'Content Creator',
+      description: '2+ years of experience in writing and editing skilled in creating compelling, SEO-optimized content for various industries',
+      image: 3,
+    },
+    {
+      id: 8,
+      name: 'Clara Sterling',
+      post: 'Content Creator',
+      description: '2+ years of experience in writing and editing skilled in creating compelling, SEO-optimized content for various industries',
+      image: 4,
+    },
+    {
+      id: 9,
+      name: 'Julian Mercer',
+      post: 'Content Creator',
+      description: '2+ years of experience in writing and editing skilled in creating compelling, SEO-optimized content for various industries',
+      image: 2,
+    },
   ]
+  const visibleItemsLimit = 6
+  const visibleItems = listItems.slice(0, visibleItemsLimit)
+  const hiddenItems = listItems.slice(visibleItemsLimit)
 
   return (
-    <div className="team">
+    <div className="team" data-js-expandable-content="">
       <ul className="team__list grid grid--3-cols">
-        {listItems.map((item) => (
+        {visibleItems.map((item) => (
           <li className="team__item" key={item.id}>
             <TeamCard {...item}/>
           </li>
         ))}
       </ul>
-      <Button className="team__button" label="See all team"/>
+      <div className="team__wrapper" data-js-expandable-content-wrapper="">
+        <ul className="team__list grid grid--3-cols">
+          {hiddenItems.map((item) => (
+            <li className="team__item" key={item.id}>
+              <TeamCard {...item}/>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Button
+        className="team__button"
+        label="See all team"
+        aria-expanded={false}
+        data-js-expandable-content-button=""
+      />
     </div>
   )
 }
