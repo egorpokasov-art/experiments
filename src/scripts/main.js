@@ -1,5 +1,7 @@
 import MobileMenu from "@/scripts/MobileMenu.js";
 import ExpandableContentCollection from "@/scripts/ExpandableContent.js";
+import SliderCollection from "@/scripts/Slider.js";
 
 new MobileMenu()
 new ExpandableContentCollection()
+new SliderCollection()

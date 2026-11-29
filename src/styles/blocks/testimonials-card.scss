@@ -1,0 +1,58 @@
+.testimonials-card {
+  --triangleSize: 45px;
+  --footerOffsetLeft: 80px;
+
+  display: flex;
+  flex-direction: column;
+  row-gap: calc(20px + var(--triangleSize));
+  color: var(--color-white);
+
+  &__description {
+    position: relative;
+    color: var(--color-white);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--border-radius-xl);
+    background-color: var(--color-black-alt);
+    padding: fluid(50, 30);
+
+    @include mobile-xs {
+      padding: 23px;
+    }
+
+    &::before {
+      @include square(var(--triangleSize));
+
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: var(--footerOffsetLeft);
+      translate: -50% -50%;
+      border: 1px solid var(--color-accent);
+      border-right-color: transparent;
+      border-bottom-color: transparent;
+      background-color: var(--color-black-alt);
+      rotate: -135deg;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    color: var(--color-white);
+    padding-left: var(--footerOffsetLeft);
+
+    @include mobile-xs {
+      padding-left: 20px;
+    }
+  }
+
+  &__name,
+  &__post {
+    font-style: normal;
+  }
+
+  &__name {
+    color: var(--color-accent);;
+    font-weight: 500;
+  }
+}

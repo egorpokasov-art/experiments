@@ -1,0 +1,74 @@
+.testimonials {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: fluid(125, 60);
+  border-radius: var(--border-radius-xl);
+  background-color: var(--color-black-alt);
+  padding-block: fluid(85, 30) fluid(70, 50);
+
+  @include mobile {
+    padding-inline: 30px;
+  }
+
+  @include mobile-xs {
+    padding-inline: 22px;
+  }
+
+  &__slider {
+    width: 100%;
+
+    &-list {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      display: flex;
+      justify-content: space-between;
+      column-gap: fluid(50, 30);
+//      padding-inline: 30px;
+    }
+
+    &-item {
+      min-width: fluid(526, 315);
+      scroll-snap-align: center;
+
+      @include mobile-xs {
+        min-width: 298px;
+      }
+    }
+  }
+
+  &__actions {
+    max-width: 564px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    column-gap: fluid(190, 20);
+  }
+
+  &__button {
+    --size: 44px;
+
+    @include reset-button;
+    @include square(var(--size));
+
+    border-radius: 50%;
+    transition-duration: var(--transition-duration);
+
+    @include hover {
+      .testimonials__button-icon.icon {
+        color: var(--color-accent);
+      }
+    }
+
+    &.is-active {
+      .testimonials__button-icon {
+        color: var(--color-white);
+      }
+    }
+  }
+
+  .testimonials__button-icon {
+    color: var(--color-dark-gray);
+  }
+}

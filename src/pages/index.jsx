@@ -4,6 +4,7 @@ import Services from "@/sections/Services";
 import Studies from "@/sections/Studies";
 import Process from "@/sections/Process";
 import Team from "@/sections/Team";
+import Testimonials from "@/sections/Testimonials";
 
 export const metadata = {
   title: 'Home',
@@ -47,6 +48,15 @@ export default () => {
         "
       >
         <Team />
+      </Section>
+      <Section
+        title="Testimonials"
+        description="
+          Hear from Our Satisfied Clients: Read Our
+          Testimonials to Learn More about Our Digital Marketing Services
+        "
+      >
+        <Testimonials />
       </Section>
     </>
   )

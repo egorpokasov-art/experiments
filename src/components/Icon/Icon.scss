@@ -5,6 +5,7 @@
   @include square(var(--iconSize));
   @include flex-center;
 
+  pointer-events: none;
   color: var(--color-accent);
   border: 1px solid transparent;
   border-radius: 50%;
@@ -23,6 +24,10 @@
   &--circle-s {
     --iconSize:34px;
     --svgSize: 94%;
+  }
+
+  &--mirrored {
+    rotate: 180deg;
   }
 
   &__svg {

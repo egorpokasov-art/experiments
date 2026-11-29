@@ -1,0 +1,36 @@
+.pagination {
+  display: flex;
+  align-items: center;
+
+  &__button {
+    @include reset-button;
+
+    &.is-active {
+      pointer-events: none;
+
+      .pagination__icon {
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  &__icon.icon {
+    --iconSize: 44px;
+    --svgSize: 16px;
+
+    color: var(--color-white);
+
+    @include hover {
+      color: var(--color-accent);
+    }
+
+    @include mobile {
+      --iconSize: 35px;
+      --svgSize: 14px;
+    }
+
+    @include mobile-xs {
+      --iconSize: 30px;
+    }
+  }
+}
