@@ -31,23 +31,23 @@
       column-gap: fluid(50, 30);
       padding-inline: var(--calculatedPaddingInline);
 
-      &::before,
-      &::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        width: 1px;
-        height: 100%;
-        background-color: var(--color-white);
-      }
-
-      &::before {
-        right: 98%;
-      }
-
-      &::after {
-        left: 98%;
-      }
+//      &::before,
+//      &::after {
+//        content: '';
+//        position: absolute;
+//        top: 0;
+//        width: 1px;
+//        height: 100%;
+//        background-color: var(--color-white);
+//      }
+//
+//      &::before {
+//        right: 98%;
+//      }
+//
+//      &::after {
+//        left: 98%;
+//      }
     }
 
     &-item {
@@ -83,14 +83,17 @@
       }
     }
 
-    &.is-active {
-      .testimonials__button-icon {
-        color: var(--color-white);
-      }
+    .testimonials__button-icon {
+      color: var(--color-white);
+    }
+
+    &.is-disabled {
+      opacity: 0.3;
+      pointer-events: none;
     }
   }
 
-  .testimonials__button-icon {
+  &__button-icon {
     color: var(--color-dark-gray);
   }
 }

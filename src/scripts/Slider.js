@@ -12,9 +12,10 @@ class Slider {
 
   stateClasses = {
     isActive: 'is-active',
+    isDisabled: 'is-disabled',
   }
 
-  isObserverSetState = false
+  isOnObserved = true
 
   constructor(rootElement) {
     this.rootElement = rootElement
@@ -31,6 +32,8 @@ class Slider {
     this.state = this.getProxyState()
     this.observer = null
     this.initObserver()
+    this.activatePaginationButton()
+    this.scrollSlide()
     this.bindEvents()
   }
 
@@ -46,7 +49,7 @@ class Slider {
           target[prop] = newValue
           this.activatePaginationButton()
 
-          if (!this.isObserverSetState) {
+          if (!this.isOnObserved) {
             this.scrollSlide()
           }
         }
@@ -61,14 +64,13 @@ class Slider {
     const slideCenterX = this.slideElements[0].offsetWidth / 2
 
     const leftPoint = containerCenterX - slideCenterX
-    const rightPoint = containerCenterX + slideCenterX
 
     this.containerElement.style.setProperty(
       '--calculatedPaddingInline',
       `${leftPoint}px`
     )
 
-    return `0px -${leftPoint}px 0px -${rightPoint}px`
+    return `0px -${leftPoint}px 0px -${leftPoint}px`
   }
 
   initObserver() {
@@ -79,7 +81,7 @@ class Slider {
     const options = {
       root: this.containerElement,
       rootMargin: this.getRootMargin(),
-      threshold: 0,
+      threshold: 0.6,
     }
 
     if (isTouchDevice) {
@@ -89,18 +91,18 @@ class Slider {
   }
 
   onObserve = (entries) => {
-    if (this.isObserverSetState) {
+    if (!this.isOnObserved) {
       return
     }
 
+    console.log('Сработал обзервер')
+
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        this.isObserverSetState = true
+        this.isOnObserved = true
 
         this.state.activeSlideIndex = [...this.slideElements]
           .findIndex(element => entry.target === element)
-
-        this.isObserverSetState = false
       }
     })
   }
@@ -126,6 +128,27 @@ class Slider {
     })
   }
 
+  toggleSideButtonsState() {
+    const limitStartIndex = 0
+    const limitEndIndex = this.paginationButtonElements.length - 1
+    const isNotLimitIndex = ![limitStartIndex, limitEndIndex].includes(this.state.activeSlideIndex)
+
+    if (isNotLimitIndex) {
+      this.previousButtonElement.classList.remove(this.stateClasses.isDisabled)
+      this.nextButtonElement.classList.remove(this.stateClasses.isDisabled)
+    }
+
+    if (this.state.activeSlideIndex === limitStartIndex) {
+      this.previousButtonElement.classList.add(this.stateClasses.isDisabled)
+      this.nextButtonElement.classList.remove(this.stateClasses.isDisabled)
+    }
+
+    if (this.state.activeSlideIndex === limitEndIndex) {
+      this.nextButtonElement.classList.add(this.stateClasses.isDisabled)
+      this.previousButtonElement.classList.remove(this.stateClasses.isDisabled)
+    }
+  }
+
   onPreviousButtonClick = () => {
     const limitIndex = 0
 
@@ -142,19 +165,43 @@ class Slider {
     }
   }
 
-  onPaginationButtonClick = ({ target }) => {
-    const isPaginationButtonElementClick = target.matches(this.selectors.paginationButton)
+  onPaginationButtonClick = (paginationButtonElement) => {
+    this.state.activeSlideIndex = [...this.paginationButtonElements]
+      .findIndex((element) => element === paginationButtonElement)
+  }
 
-    if (isPaginationButtonElementClick) {
-      this.state.activeSlideIndex = [...this.paginationButtonElements]
-        .findIndex((element) => element === target)
+  onScrollEnd = () => {
+    this.observer?.takeRecords()
+    this.isOnObserved = true
+  }
+
+  onClick = ({ target }) => {
+    const isPreviousButtonClick = target.matches(this.selectors.previousButton)
+    const isNextButtonClick = target.matches(this.selectors.nextButton)
+    const isPaginationButtonClick = target.matches(this.selectors.paginationButton)
+
+    if (!isPreviousButtonClick && !isNextButtonClick && !isPaginationButtonClick) {
+      return
+    }
+
+    this.isOnObserved = false
+
+    if (isPreviousButtonClick) {
+      this.onPreviousButtonClick()
+    } else if (isNextButtonClick) {
+      this.onNextButtonClick()
+    } else if (isPaginationButtonClick) {
+      this.onPaginationButtonClick(target)
+    }
+
+    if (isPreviousButtonClick || isNextButtonClick || isPaginationButtonClick) {
+      this.toggleSideButtonsState()
     }
   }
 
   bindEvents() {
-    this.rootElement.addEventListener('click', this.onPaginationButtonClick)
-    this.previousButtonElement.addEventListener('click', this.onPreviousButtonClick)
-    this.nextButtonElement.addEventListener('click', this.onNextButtonClick)
+    this.rootElement.addEventListener('click', this.onClick)
+    this.containerElement.addEventListener('scrollend', this.onScrollEnd)
   }
 }
 

@@ -32,8 +32,8 @@ export default () => {
   const previousButtonTitle = 'Show previous slide'
   const nextButtonTitle = 'Show next slide'
   const paginationButtons = [
-    { id: 1, isActive: true },
-    { id: 2 },
+    { id: 1 },
+    { id: 2, isActive: true },
     { id: 3 },
     { id: 4 },
     { id: 5 },
@@ -76,7 +76,6 @@ export default () => {
           {paginationButtons.map(({ id, isActive }) => (
             <button
               key={id}
-              id={id}
               className={`pagination__button ${isActive ? 'is-active' : ''}`}
               type="button"
               aria-label={`Show ${1} slide`}
@@ -91,7 +90,7 @@ export default () => {
           ))}
         </div>
         <button
-          className="testimonials__button testimonials__button--next is-active"
+          className="testimonials__button testimonials__button--next"
           type="button"
           title={nextButtonTitle}
           aria-label={nextButtonTitle}

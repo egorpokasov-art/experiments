@@ -1,9 +1,17 @@
 .pagination {
   display: flex;
   align-items: center;
+  column-gap: 2px;
 
   &__button {
     @include reset-button;
+
+    @include hover {
+      .pagination__icon {
+        scale: 1.1;
+        color: var(--color-accent);
+      }
+    }
 
     &.is-active {
       pointer-events: none;
@@ -18,11 +26,7 @@
     --iconSize: 44px;
     --svgSize: 16px;
 
-    color: var(--color-white);
-
-    @include hover {
-      color: var(--color-accent);
-    }
+    color: var(--color-dark-gray);
 
     @include mobile {
       --iconSize: 35px;
