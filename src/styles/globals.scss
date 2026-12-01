@@ -67,8 +67,15 @@ button,
 a,
 select,
 summary,
-input:not([type="text"]) {
+input:is([type="radio"], [type="checkbox"]) {
   &:focus-visible {
     @include focus-visible;
+  }
+}
+
+input:not([type="radio"], [type="checkbox"]),
+textarea {
+  &:focus {
+    outline: none;
   }
 }

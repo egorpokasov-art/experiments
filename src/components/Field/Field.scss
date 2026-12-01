@@ -1,0 +1,65 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  row-gap: 10px;
+
+  &__label {
+    width: max-content;
+  }
+
+  &__control {
+    --padding: 20px;
+
+    width: 100%;
+    height: var(--input-height);
+    border: var(--border);
+    border-radius: var(--border-radius-m);
+    background-color: transparent;
+    padding-inline: var(--padding);
+
+    @include hover(false) {
+      background-color: var(--color-accent);
+    }
+
+    @include mobile-xs {
+      --padding: 15px;
+
+      border-radius: var(--border-radius-s);
+    }
+
+    &--textarea {
+      height: fluid(190, 132);
+      padding: var(--padding);
+      resize: none;
+      scrollbar-width: thin;
+    }
+
+    &::placeholder {
+      font-size: 17px;
+      color: var(--color-dark-gray);
+
+      @include mobile-xs {
+        font-size: 15px;
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+      background-color: var(--color-accent);
+    }
+  }
+
+  &__error {
+    display: grid;
+    row-gap: 10px;
+    color: var(--color-red);
+    font-size: 15px;
+    border: 1px solid currentColor;
+    border-radius: var(--border-radius-s);
+    padding: 11px;
+
+    &:empty {
+      display: none;
+    }
+  }
+}

@@ -29,8 +29,6 @@ export default () => {
       post: 'Marketing Director at XYZ Corp',
     },
   ]
-  const previousButtonTitle = 'Show previous slide'
-  const nextButtonTitle = 'Show next slide'
   const paginationButtons = [
     { id: 1 },
     { id: 2, isActive: true },
@@ -38,6 +36,8 @@ export default () => {
     { id: 4 },
     { id: 5 },
   ]
+  const previousButtonTitle = 'Show previous slide'
+  const nextButtonTitle = 'Show next slide'
 
   return (
     <div className="testimonials" data-js-slider="">

@@ -30,24 +30,6 @@
       justify-content: space-between;
       column-gap: fluid(50, 30);
       padding-inline: var(--calculatedPaddingInline);
-
-//      &::before,
-//      &::after {
-//        content: '';
-//        position: absolute;
-//        top: 0;
-//        width: 1px;
-//        height: 100%;
-//        background-color: var(--color-white);
-//      }
-//
-//      &::before {
-//        right: 98%;
-//      }
-//
-//      &::after {
-//        left: 98%;
-//      }
     }
 
     &-item {

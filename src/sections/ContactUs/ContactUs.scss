@@ -1,0 +1,30 @@
+.contact-us {
+  overflow-x: hidden;
+  position: relative;
+  border-radius: var(--border-radius-xl);
+  background-color: var(--color-light-gray);
+  padding: fluid(60, 40) fluid(100, 30);
+
+  @include tablet-above {
+    &::after {
+      content: '';
+      position: absolute;
+      left: 98%;
+      top: 50%;
+      translate: -50% -50%;
+      width: 691px;
+      height: 648px;
+      background:
+        url("/src/assets/images/contact-us/bg.svg")
+        center /
+        fluid-to-tablet(691, 610)
+        no-repeat
+      ;
+    }
+  }
+
+  @include tablet {
+    display: flex;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,22 @@
+.radios {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+  row-gap: 15px;
+  column-gap: 35px;
+
+  &__error {
+    grid-column: -1 / 1;
+    display: grid;
+    row-gap: 10px;
+    color: var(--color-red);
+    font-size: 15px;
+    border: 1px solid currentColor;
+    border-radius: var(--border-radius-s);
+    padding: 11px;
+
+    &:empty {
+      display: none;
+    }
+  }
+}
