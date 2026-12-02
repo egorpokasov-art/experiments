@@ -3,7 +3,7 @@
   position: relative;
   border-radius: var(--border-radius-xl);
   background-color: var(--color-light-gray);
-  padding: fluid(60, 40) fluid(100, 30);
+  padding: fluid(60, 40) fluid(60, 30);
 
   @include tablet-above {
     &::after {

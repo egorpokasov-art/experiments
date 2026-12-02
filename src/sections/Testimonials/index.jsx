@@ -76,7 +76,7 @@ export default () => {
           {paginationButtons.map(({ id, isActive }) => (
             <button
               key={id}
-              className={`pagination__button ${isActive ? 'is-active' : ''}`}
+              className={`pagination__button testimonials__pagination-button ${isActive ? 'is-active' : ''}`}
               type="button"
               aria-label={`Show ${1} slide`}
               data-js-slider-pagination-button=""

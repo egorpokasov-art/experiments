@@ -3,6 +3,14 @@
   flex-direction: column;
   row-gap: 10px;
 
+  &:has(&__control[required]) {
+    .field__label::after {
+      content: '*';
+      color: var(--color-red);
+      padding-left: 3px;
+    }
+  }
+
   &__label {
     width: max-content;
   }
@@ -27,13 +35,6 @@
       border-radius: var(--border-radius-s);
     }
 
-    &--textarea {
-      height: fluid(190, 132);
-      padding: var(--padding);
-      resize: none;
-      scrollbar-width: thin;
-    }
-
     &::placeholder {
       font-size: 17px;
       color: var(--color-dark-gray);
@@ -47,16 +48,30 @@
       outline: none;
       background-color: var(--color-accent);
     }
+
+    &--textarea {
+      height: fluid(190, 132);
+      padding: var(--padding);
+      resize: none;
+      scrollbar-width: thin;
+    }
+
+    &.is-invalid {
+      border-color: var(--color-red);
+    }
   }
 
   &__error {
     display: grid;
     row-gap: 10px;
-    color: var(--color-red);
-    font-size: 15px;
-    border: 1px solid currentColor;
-    border-radius: var(--border-radius-s);
-    padding: 11px;
+
+    span {
+      color: var(--color-red);
+      font-size: 15px;
+      border: 1px solid currentColor;
+      border-radius: var(--border-radius-s);
+      padding: 11px;
+    }
 
     &:empty {
       display: none;

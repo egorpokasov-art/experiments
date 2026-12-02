@@ -40,7 +40,7 @@ export default (props) => {
           label="Email"
           minLength={2}
           maxLength={30}
-          title="Email введен некорректно. Введите email в формате: Example@gmail.com"
+          title="Введите email в формате: Example@gmail.com"
           pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
           placeholder="Exumple@gmail.com"
           required

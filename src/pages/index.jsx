@@ -60,8 +60,10 @@ export default () => {
         <Testimonials />
       </Section>
       <Section
+        className=""
         title="Contact Us"
         description="Connect with Us: Let's Discuss Your Digital Marketing Needs"
+        mods={['max-width-s']}
       >
         <ContactUs />
       </Section>

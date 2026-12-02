@@ -70,7 +70,7 @@ class Slider {
       `${leftPoint}px`
     )
 
-    return `0px -${leftPoint}px 0px -${leftPoint}px`
+    return `0px ${leftPoint}px 0px ${leftPoint}px`
   }
 
   initObserver() {

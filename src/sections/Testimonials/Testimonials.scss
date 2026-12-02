@@ -42,6 +42,14 @@
     }
   }
 
+  .testimonials__slider-list,
+  &__button,
+  &__pagination-button {
+    &:focus-visible {
+      @include focus-visible(white);
+    }
+  }
+
   &__actions {
     max-width: 564px;
     width: 100%;

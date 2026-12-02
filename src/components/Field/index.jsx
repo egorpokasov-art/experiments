@@ -17,12 +17,17 @@ export default (props) => {
   const Component = isInput ? 'input' : 'textarea'
 
   return (
-    <div className={`
-      ${blockClassName} 
-      ${className} 
-      ${getModifiers(blockClassName, mods)}
-    `}>
-      <label className="field__label" htmlFor={id}>{label}</label>
+    <div
+      className={`
+        ${blockClassName} 
+        ${className} 
+        ${getModifiers(blockClassName, mods)}
+      `}
+      data-js-form-field=""
+    >
+      <label className="field__label" htmlFor={id}>
+        {label}
+      </label>
       <Component
         className={`field__control ${getModifiers('field__control', mods)}`}
         id={id}
@@ -31,7 +36,11 @@ export default (props) => {
         {...rest}
       />
       {isRequired && (
-        <span className="field__error" id={`${id}-error`}></span>
+        <span
+          className="field__error"
+          id={`${id}-error`}
+          data-js-form-field-error=""
+        ></span>
       )}
     </div>
   )
