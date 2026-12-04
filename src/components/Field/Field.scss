@@ -11,6 +11,39 @@
     }
   }
 
+  &--dark {
+    &:hover {
+      .field__control {
+        border-color: var(--color-accent);
+      }
+    }
+
+    .field__label {
+      @include visually-hidden;
+    }
+
+    .field__control {
+      height: var(--button-height);
+      color: var(--color-white);
+      border-color: currentColor;
+      background-color: var(--color-gray-alt);
+      padding-left: 22px;
+
+      &::placeholder {
+        color: currentColor;
+      }
+
+      &:is(&:hover, &:focus) {
+        border-color: var(--color-accent);
+        background-color: var(--color-black-alt);
+      }
+
+      &.is-invalid {
+        background-color: var(--color-black-alt);
+      }
+    }
+  }
+
   &__label {
     width: max-content;
   }

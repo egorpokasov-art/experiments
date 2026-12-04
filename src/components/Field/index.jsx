@@ -11,7 +11,6 @@ export default (props) => {
     ...rest
   } = props
 
-  const blockClassName = 'field'
   const isRequired = !!props.required
   const isInput = type !== undefined
   const Component = isInput ? 'input' : 'textarea'
@@ -19,9 +18,9 @@ export default (props) => {
   return (
     <div
       className={`
-        ${blockClassName} 
+        field
         ${className} 
-        ${getModifiers(blockClassName, mods)}
+        ${getModifiers('field', mods)}
       `}
       data-js-form-field=""
     >

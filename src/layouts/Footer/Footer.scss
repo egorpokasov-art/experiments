@@ -1,0 +1,85 @@
+.footer {
+  &__inner {
+    border-top-left-radius: var(--border-radius-xl);
+    border-top-right-radius: var(--border-radius-xl);
+    background-color: var(--color-black-alt);
+    padding: 60px 60px 50px 60px;
+
+    @include mobile {
+      padding-block: 50px 30px;
+      padding-inline: 0;
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 20px;
+    padding-bottom: fluid(66, 37);
+  }
+
+  &__body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 27px;
+
+    @include mobile {
+      row-gap: 37px;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    row-gap: fluid(20, 15);
+  }
+
+  &__contacts {
+    max-width: 332px;
+    color: var(--color-white);
+
+    .footer__contacts-link {
+      color: var(--color-white);
+      text-decoration: none;
+    }
+  }
+
+  &__form {
+    display: flex;
+    align-items: start;
+    gap: 20px;
+    border-radius: var(--border-radius-m);
+    background-color: var(--color-gray-alt);
+    padding: fluid(60, 30) fluid( 40, 30);
+  }
+
+  &__extra {
+    --offsetY: #{fluid(50, 37)};
+
+    display: flex;
+    align-items: start;
+    column-gap: 40px;
+    color: var(--color-white);
+    border-top: 1px solid var(--color-white);
+    padding-top: var(--offsetY);
+    margin-top: var(--offsetY);
+
+    @include mobile {
+      text-align: center;
+      flex-direction: column;
+      align-items: center;
+      row-gap: 15px;
+    }
+  }
+
+  &__privacy-policy {
+    color: var(--color-white);
+
+    @include mobile {
+      text-decoration: none;
+    }
+  }
+}

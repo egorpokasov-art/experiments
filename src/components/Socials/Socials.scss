@@ -1,0 +1,20 @@
+.soc1als {
+  &__list {
+    display: flex;
+    align-items: center;
+    column-gap: 20px;
+  }
+
+  &__link {
+    @include hover {
+      .soc1als__icon {
+        background-color: var(--color-accent);
+      }
+    }
+  }
+
+  &__icon.icon {
+    --iconSize: 35px;
+    --svgSize: 65%;
+  }
+}
