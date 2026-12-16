@@ -2,6 +2,7 @@ import { defineConfig, pluginSsg } from "minista"
 import path from 'path'
 
 export default defineConfig({
+  base: '/experiments/',
   plugins: [pluginSsg()],
   build: {
     assetsInlineLimit: 0,
