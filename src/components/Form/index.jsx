@@ -11,9 +11,11 @@ export default (props) => {
     <form
       className={`${className}`}
       data-js-form=""
+      noValidate
     >
       {children}
       <Button
+        type="submit"
         label="Subscribe to news"
         mods={['accent']}
       />

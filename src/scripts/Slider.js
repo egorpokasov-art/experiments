@@ -48,6 +48,7 @@ class Slider {
         if (oldValue !== newValue) {
           target[prop] = newValue
           this.activatePaginationButton()
+          this.toggleSideButtonsState()
 
           if (!this.isOnObserved) {
             this.scrollSlide()
@@ -94,8 +95,6 @@ class Slider {
     if (!this.isOnObserved) {
       return
     }
-
-    console.log('Сработал обзервер')
 
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -192,10 +191,6 @@ class Slider {
       this.onNextButtonClick()
     } else if (isPaginationButtonClick) {
       this.onPaginationButtonClick(target)
-    }
-
-    if (isPreviousButtonClick || isNextButtonClick || isPaginationButtonClick) {
-      this.toggleSideButtonsState()
     }
   }
 

@@ -3,7 +3,7 @@
   align-items: center;
   column-gap: 15px;
 
-  @include hover {
+  @include hover(false) {
     .radio__label {
       transition-duration: var(--transition-duration);
       opacity: 0.7;

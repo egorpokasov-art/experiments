@@ -13,8 +13,9 @@ export default () => {
           </p>
         </div>
         <Button
-          className="banner__button"
+          className="banner__link"
           label="Get your free proposal"
+          href="#contact-us-section"
         />
       </div>
       <img

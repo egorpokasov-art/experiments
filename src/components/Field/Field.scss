@@ -1,4 +1,11 @@
 .field {
+  --fieldControlHeight: var(--input-height);
+  --fieldControlColor: var(--color-black);
+  --fieldControlPlaceholderColor: var(--color-dark-gray);
+  --fieldControlCaretColor: var(--color-black);
+  --fieldControlBorderColor: var(--color-dark-gray);
+  --fieldControlBackgroundColor: transparent;
+
   display: flex;
   flex-direction: column;
   row-gap: 10px;
@@ -12,10 +19,15 @@
   }
 
   &--dark {
+    --fieldControlHeight: var(--button-height);
+    --fieldControlColor: var(--color-white);
+    --fieldControlPlaceholderColor: var(--color-white);
+    --fieldControlCaretColor: var(--color-accent);
+    --fieldControlBorderColor: var(--color-white);
+    --fieldControlBackgroundColor: var(--color-gray-alt);
+
     &:hover {
-      .field__control {
-        border-color: var(--color-accent);
-      }
+      --fieldControlBorderColor: var(--color-accent);
     }
 
     .field__label {
@@ -23,15 +35,7 @@
     }
 
     .field__control {
-      height: var(--button-height);
-      color: var(--color-white);
-      border-color: currentColor;
-      background-color: var(--color-gray-alt);
-      padding-left: 22px;
-
-      &::placeholder {
-        color: currentColor;
-      }
+      border-radius: var(--border-radius-m);
 
       &:is(&:hover, &:focus) {
         border-color: var(--color-accent);
@@ -52,11 +56,14 @@
     --padding: 20px;
 
     width: 100%;
-    height: var(--input-height);
+    height: var(--fieldControlHeight);
+    color: var(--fieldControlColor);
     border: var(--border);
-    border-radius: var(--border-radius-m);
-    background-color: transparent;
+    border-color: var(--fieldControlBorderColor);
+    border-radius: var(--border-radius-s);
+    background-color: var(--fieldControlBackgroundColor);
     padding-inline: var(--padding);
+    caret-color: var(--fieldControlCaretColor);
 
     @include hover(false) {
       background-color: var(--color-accent);
@@ -70,11 +77,7 @@
 
     &::placeholder {
       font-size: 17px;
-      color: var(--color-dark-gray);
-
-      @include mobile-xs {
-        font-size: 15px;
-      }
+      color: var(--fieldControlPlaceholderColor);
     }
 
     &:focus-visible {

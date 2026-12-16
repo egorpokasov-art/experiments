@@ -6,7 +6,8 @@ export default (props) => {
     title,
     description,
     children,
-    mods = []
+    mods = [],
+    id
   } = props
 
   const classes = {
@@ -14,7 +15,7 @@ export default (props) => {
   }
 
   return (
-    <section className="section container">
+    <section className="section container" id={id}>
       <header className="section__header">
         <div className="section__header-inner">
           <h2 className="section__title puddle-bg">{title}</h2>

@@ -6,20 +6,41 @@
   @include tablet {
     overflow-y: auto;
     width: 100%;
-    padding-block: calc(var(--outline-offset) + var(--outline-width));
+  }
+
+  &:focus-within {
+    .menu__list {
+      padding-block: calc(var(--outline-offset) + var(--outline-width))
+    }
   }
 
   &--alt {
     margin: 0;
 
     .menu__list {
-
+      @include tablet {
+        display: flex;
+        flex-direction: column;
+        row-gap: 13px;
+      }
     }
 
     .menu__link {
-      font-size: 18px;
+      height: 30px;
+      font-size: 19px;
       color: var(--color-white);
-      text-decoration: underline;
+
+      @include tablet-above {
+        text-decoration: underline;
+      }
+
+      @include hover {
+        color: var(--color-accent);
+      }
+
+      &:focus-visible {
+        @include focus-visible(white);
+      }
     }
   }
 
@@ -41,7 +62,7 @@
   &__link {
     @include link-hover-underline;
 
-    min-height: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     font-size: 20px;

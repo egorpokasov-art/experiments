@@ -11,12 +11,12 @@ export default (props) => {
   } = props
 
   return (
-    <footer className="footer">
-      <div className="footer__inner container">
+    <footer className="footer container">
+      <div className="footer__inner">
         <header className="footer__header">
           <Logo className="footer__logo" logo="logo_white"/>
           <Navigation mods={['alt']}/>
-          <Socials />
+          <Socials className="footer__soc1als" mods={['focus-visible-white']}/>
         </header>
         <div className="footer__body">
           <div className="footer__info">

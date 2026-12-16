@@ -1,11 +1,16 @@
 import './Socials.scss'
 import Icon from "@/components/Icon";
+import getModifiers from "@/scripts/utils/getModifiers.js";
 
-export default () => {
+export default (props) => {
+  const {
+    className = '',
+    mods = []
+  } = props
   const listItems = [
     {
       id: 1,
-      iconName: 'linked-in_black',
+      iconName: 'linked-in_alt',
     },
     {
       id: 2,
@@ -18,7 +23,7 @@ export default () => {
   ]
 
   return (
-    <div className="soc1als">
+    <div className={`soc1als ${getModifiers('soc1als', mods)} ${className}`}>
       <ul className="soc1als__list">
         {listItems.map(({ id, iconName }) => (
           <li className="soc1als__item" key={id}>

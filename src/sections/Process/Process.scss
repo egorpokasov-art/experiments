@@ -79,7 +79,7 @@
         border-radius: 2px;
         background-color: var(--color-black);
         transition-duration: var(--transition-duration);
-        transition-timing-function: ease;
+        transition-timing-function: linear;
       }
 
       &::after {

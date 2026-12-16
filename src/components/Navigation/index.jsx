@@ -1,5 +1,5 @@
 import './Navigation.scss'
-import project from './project.json'
+import project from '../../../project.json'
 import getModifiers from "@/scripts/utils/getModifiers.js";
 
 export default ({ mods = [] }) => {

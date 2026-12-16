@@ -47,7 +47,7 @@ export default () => {
         </div>
         <img
           className="hero__image"
-          src="src/assets/images/hero/1.svg"
+          src="/src/assets/images/hero/1.svg"
           alt=""
           width={600} height={515} loading="eager"
         />

@@ -1,4 +1,12 @@
 .soc1als {
+  &--focus-visible-white {
+    .soc1als__link {
+      &:focus-visible {
+        @include focus-visible(white);
+      }
+    }
+  }
+
   &__list {
     display: flex;
     align-items: center;

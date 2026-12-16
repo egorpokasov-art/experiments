@@ -1,13 +1,26 @@
 .footer {
+  @include tablet {
+    padding-inline: 0;
+  }
+
   &__inner {
     border-top-left-radius: var(--border-radius-xl);
     border-top-right-radius: var(--border-radius-xl);
     background-color: var(--color-black-alt);
     padding: 60px 60px 50px 60px;
 
+    @include tablet {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+      padding-inline: var(--container-pdding-x);
+      row-gap: 37px;
+    }
+
     @include mobile {
-      padding-block: 50px 30px;
-      padding-inline: 0;
+      padding-block: 40px 30px;
     }
   }
 
@@ -19,14 +32,23 @@
     padding-bottom: fluid(66, 37);
   }
 
+  &__soc1als {
+    @include tablet {
+      order: 1;
+    }
+  }
+
   &__body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 27px;
+    gap: 27px 60px;
+  }
 
-    @include mobile {
-      row-gap: 37px;
+  &__header,
+  &__body {
+    @include tablet {
+      display: contents;
     }
   }
 
@@ -35,30 +57,55 @@
     flex-direction: column;
     align-items: start;
     row-gap: fluid(20, 15);
+
+    @include tablet {
+      align-items: center;
+      text-align: center;
+    }
   }
 
   &__contacts {
     max-width: 332px;
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid-to-tablet(20, 15);
     color: var(--color-white);
+
+    p {
+      margin: 0;
+    }
 
     .footer__contacts-link {
       color: var(--color-white);
       text-decoration: none;
+
+      @include hover {
+        color: var(--color-accent);
+      }
     }
   }
 
   &__form {
-    display: flex;
+    max-width: 750px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     align-items: start;
     gap: 20px;
     border-radius: var(--border-radius-m);
     background-color: var(--color-gray-alt);
     padding: fluid(60, 30) fluid( 40, 30);
+
+    @include tablet {
+      max-width: 600px;
+      grid-template-columns: 1fr;
+    }
   }
 
   &__extra {
-    --offsetY: #{fluid(50, 37)};
+    --offsetY: #{fluid-to-tablet(50, 34)};
 
+    width: 100%;
     display: flex;
     align-items: start;
     column-gap: 40px;
@@ -67,7 +114,9 @@
     padding-top: var(--offsetY);
     margin-top: var(--offsetY);
 
-    @include mobile {
+    @include tablet {
+      order: 2;
+      margin-top: 0;
       text-align: center;
       flex-direction: column;
       align-items: center;
@@ -80,6 +129,18 @@
 
     @include mobile {
       text-decoration: none;
+    }
+
+    @include hover {
+      color: var(--color-accent);
+    }
+  }
+
+  &__logo,
+  &__contacts-link,
+  &__privacy-policy {
+    &:focus-visible {
+      @include focus-visible(white);
     }
   }
 }

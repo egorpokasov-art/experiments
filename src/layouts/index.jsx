@@ -23,7 +23,7 @@ export default function (props) {
           content="ie=edge"
         />
         <title>{`Positivus | ${title}`}</title>
-        <script src="src/scripts/main.js" type="module"></script>
+        <script src="/src/scripts/main.js" type="module"></script>
       </head>
       <body>
         <Header/>

@@ -1,4 +1,6 @@
 html {
+  scroll-behavior: smooth;
+
   &.is-lock {
     overflow: hidden;
     overscroll-behavior: none;
@@ -77,5 +79,11 @@ input:not([type="radio"], [type="checkbox"]),
 textarea {
   &:focus {
     outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
